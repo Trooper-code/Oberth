@@ -1,0 +1,42 @@
+# Build outputs (C++ / CMake / Ninja)
+build/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+
+# Node / Vite / Tauri
+node_modules/
+dist/
+.vite/
+src-tauri/target/
+
+# Python / Scratch / Audits
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+campaign_audit.jsonl
+*.sqlite
+*.db
+
+# Secrets / Local env
+.env
+.env.*
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

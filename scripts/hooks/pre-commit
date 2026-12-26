@@ -1,0 +1,30 @@
+#!/bin/sh
+# Blocks commits that would add game files, ROMs, saves or big binaries to a public repo.
+#
+# Keep a copy in the repo next to the check scripts (scripts/hooks/pre-commit, or docs/scripts/hooks/pre-commit),
+# then install it once from the repo root:
+#   cp scripts/hooks/pre-commit .git/hooks/pre-commit          (scripts at the repo root)
+#   cp docs/scripts/hooks/pre-commit .git/hooks/pre-commit     (scripts under docs/)
+# Git for Windows runs this with its own sh, so it works from PowerShell, cmd and GUI clients too.
+# It needs Python on your PATH. To skip it once on purpose: git commit --no-verify
+
+# Use the first Python that actually runs. On Windows, "python3" can be the Microsoft Store shortcut, which exists
+# on PATH but only prints "Python was not found", so checking that the name exists isn't enough.
+PY=
+for c in python3 python py; do
+  if "$c" -c "" >/dev/null 2>&1; then PY=$c; break; fi
+done
+if [ -z "$PY" ]; then
+  echo "Copyright guard: no working Python found (tried python3, python, py). Install Python from python.org and"
+  echo "tick 'Add python.exe to PATH', or skip this check once with: git commit --no-verify"
+  exit 1
+fi
+# The check scripts live in scripts/ or docs/scripts/; use whichever this repo has.
+if [ -f scripts/check-safe-to-publish.py ]; then S=scripts
+elif [ -f docs/scripts/check-safe-to-publish.py ]; then S=docs/scripts
+else
+  echo "Copyright guard: can't find check-safe-to-publish.py in scripts/ or docs/scripts/. Copy it there from the"
+  echo "coordinator-skills templates, or remove .git/hooks/pre-commit to turn this check off."
+  exit 1
+fi
+exec "$PY" "$S/check-safe-to-publish.py" --staged
