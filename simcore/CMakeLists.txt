@@ -68,6 +68,7 @@ set(SIMCORE_CXX_FLAGS
 
 # --- Internal static library (for white-box unit tests) and exported shared library libsimcore.so ---
 set(SIMCORE_SOURCES
+    src/atmosphere.cpp
     src/celestial.cpp
     src/propulsion.cpp
     src/simcore_c_api.cpp
@@ -102,6 +103,7 @@ add_executable(simcore_tests
     tests/test_smoke.cpp
     tests/test_celestial.cpp
     tests/test_propulsion.cpp
+    tests/test_atmosphere.cpp
 )
 target_include_directories(simcore_tests PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
