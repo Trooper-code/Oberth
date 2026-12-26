@@ -54,6 +54,8 @@ struct SchematicNode {
     // Engine fields
     EngineSpec engine_spec{};
     double cached_exit_mach = 1.0;
+    double cached_pe_over_pc = 0.0;
+    double cached_ve_m_s = 0.0;
     double mount_radius_m = 0.0;
     double gimbal_range_rad = 0.0;
     double gimbal_slew_rad_s = 0.5;

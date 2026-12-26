@@ -165,6 +165,60 @@ EnginePerformance evaluate_engine(const EngineSpec& spec, double throttle, doubl
     return out;
 }
 
+EnginePerformance evaluate_engine_cached(
+    const EngineSpec& spec,
+    double throttle,
+    double pa_pa,
+    double cached_exit_mach,
+    double cached_pe_over_pc,
+    double cached_ve_m_s) {
+    EnginePerformance out{};
+    const auto& preset = get_propellant_preset(spec.preset);
+
+    out.exit_mach = cached_exit_mach;
+    out.exit_area_m2 = spec.expansion_ratio * spec.throat_area_m2;
+
+    if (throttle <= 0.0 || spec.count <= 0) {
+        out.pe_over_pa = (pa_pa > 0.0) ? 0.0 : std::numeric_limits<double>::infinity();
+        return out;
+    }
+
+    const double u = std::clamp(throttle, spec.min_throttle, 1.0);
+    const double pc_eff = u * spec.chamber_pressure_pa;
+
+    out.mdot_single_kg_s = (pc_eff * spec.throat_area_m2) / (spec.eta_cstar * preset.cstar_m_s);
+    out.mdot_total_kg_s = out.mdot_single_kg_s * static_cast<double>(spec.count);
+    out.exit_pressure_pa = pc_eff * cached_pe_over_pc;
+    out.exit_velocity_m_s = cached_ve_m_s;
+
+    double f_single = out.mdot_single_kg_s * out.exit_velocity_m_s
+                    + (out.exit_pressure_pa - pa_pa) * out.exit_area_m2;
+    if (f_single < 0.0) f_single = 0.0;
+
+    if (pa_pa > 1e-6) {
+        out.pe_over_pa = out.exit_pressure_pa / pa_pa;
+        if (out.pe_over_pa < 0.25) {
+            out.flow_sep = FlowSepRegime::RuptureZone;
+            f_single *= 0.85;
+        } else if (out.pe_over_pa < 0.35) {
+            out.flow_sep = FlowSepRegime::Warning;
+            f_single *= 0.85;
+        } else {
+            out.flow_sep = FlowSepRegime::Normal;
+        }
+    } else {
+        out.pe_over_pa = std::numeric_limits<double>::infinity();
+        out.flow_sep = FlowSepRegime::Normal;
+    }
+
+    out.thrust_single_n = f_single;
+    out.thrust_total_n = f_single * static_cast<double>(spec.count);
+    out.isp_s = (out.mdot_single_kg_s > 0.0)
+        ? (out.thrust_single_n / (out.mdot_single_kg_s * constants::g0))
+        : 0.0;
+    return out;
+}
+
 double compute_tank_surface_area_m2(double radius_m, double length_cyl_m) {
     // Cylindrical shell + two 2:1 ellipsoidal domes (oblate spheroid a=b=R, c=R/2)
     constexpr double kE = 0.86602540378443864676; // sqrt(3)/2

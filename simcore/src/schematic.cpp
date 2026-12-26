@@ -60,6 +60,10 @@ double compute_node_dry_mass(SchematicNode& node, double est_p0_pa, std::vector<
             node.cached_exit_mach = solve_supersonic_exit_mach(node.engine_spec.expansion_ratio, preset.gamma);
             auto vac = evaluate_engine(node.engine_spec, 1.0, 0.0, node.cached_exit_mach);
             auto sl = evaluate_engine(node.engine_spec, 1.0, est_p0_pa, node.cached_exit_mach);
+            node.cached_pe_over_pc = (node.engine_spec.chamber_pressure_pa > 0.0)
+                ? (vac.exit_pressure_pa / node.engine_spec.chamber_pressure_pa)
+                : 0.0;
+            node.cached_ve_m_s = vac.exit_velocity_m_s;
             node.thrust_vac_total_n = vac.thrust_total_n;
             node.thrust_sl_total_n = sl.thrust_total_n;
             node.isp_vac_s = vac.isp_s;

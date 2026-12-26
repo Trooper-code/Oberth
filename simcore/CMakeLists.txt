@@ -73,7 +73,10 @@ set(SIMCORE_SOURCES
     src/lua_sandbox.cpp
     src/propulsion.cpp
     src/schematic.cpp
+    src/serialization.cpp
+    src/sim_context.cpp
     src/simcore_c_api.cpp
+    src/vessel.cpp
 )
 
 add_library(simcore_obj OBJECT ${SIMCORE_SOURCES})
@@ -108,6 +111,7 @@ add_executable(simcore_tests
     tests/test_atmosphere.cpp
     tests/test_schematic.cpp
     tests/test_lua_sandbox.cpp
+    tests/test_ascent_and_determinism.cpp
 )
 target_include_directories(simcore_tests PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
@@ -131,3 +135,21 @@ include(CTest)
 list(APPEND CMAKE_MODULE_PATH "${catch2_SOURCE_DIR}/extras")
 include(Catch)
 catch_discover_tests(simcore_tests)
+
+# --- Single-core Release throughput benchmark ---
+add_executable(bench_ascent
+    bench/bench_ascent.cpp
+)
+target_include_directories(bench_ascent PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/include"
+)
+target_compile_options(bench_ascent PRIVATE ${SIMCORE_CXX_FLAGS})
+target_compile_definitions(bench_ascent PRIVATE
+    OBERTH_ASSETS_DIR="${CMAKE_SOURCE_DIR}/assets"
+)
+target_link_libraries(bench_ascent PRIVATE simcore)
+
+add_test(
+    NAME "Throughput gate: 600 s ascent at 50 Hz < 60 ms (>= 10,000x RT)"
+    COMMAND bench_ascent
+)

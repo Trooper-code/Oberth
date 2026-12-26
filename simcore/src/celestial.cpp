@@ -457,7 +457,7 @@ Vec3 CelestialSystem::atmosphere_velocity(
     return body_vel + omega_vec.cross(r_bary - body_pos);
 }
 
-Vec3 CelestialSystem::j2_acceleration_inertial(const CelestialBody& body, double t, const Vec3& d_inertial) {
+Vec3 CelestialSystem::j2_acceleration_inertial(const CelestialBody& body, double /*t*/, const Vec3& d_inertial) {
     if (body.j2 == 0.0) return {0.0, 0.0, 0.0};
     const double r2 = d_inertial.norm_sq();
     const double max_r = 25.0 * body.radius_eq_m;
@@ -465,20 +465,19 @@ Vec3 CelestialSystem::j2_acceleration_inertial(const CelestialBody& body, double
         return {0.0, 0.0, 0.0};
     }
 
-    const Mat3 R_i2b = inertial_to_body_fixed(body, t);
-    const Vec3 db = R_i2b.mul(d_inertial);
-    const double r = std::sqrt(r2);
-    const double r5 = r2 * r2 * r;
-    const double z2_r2 = (db.z * db.z) / r2;
-    const double factor = -1.5 * body.j2 * body.mu * (body.radius_eq_m * body.radius_eq_m) / r5;
+    // Zonal J2 harmonic is axially symmetric about spin_axis:
+    // a_J2 = -(3/2) * J2 * mu * R_eq^2 / r^5 * [ (1 - 5*(z_b/r)^2) * d + 2 * z_b * spin_axis ]
+    const Vec3& s = body.spin_axis;
+    const double zb = d_inertial.dot(s);
+    const double inv_r2 = 1.0 / r2;
+    const double inv_r = std::sqrt(inv_r2);
+    const double inv_r5 = inv_r2 * inv_r2 * inv_r;
+    const double z2_r2 = (zb * zb) * inv_r2;
+    const double factor = -1.5 * body.j2 * body.mu * (body.radius_eq_m * body.radius_eq_m) * inv_r5;
+    const double c_d = factor * (1.0 - 5.0 * z2_r2);
+    const double c_s = factor * (2.0 * zb);
 
-    const Vec3 a_b{
-        factor * db.x * (1.0 - 5.0 * z2_r2),
-        factor * db.y * (1.0 - 5.0 * z2_r2),
-        factor * db.z * (3.0 - 5.0 * z2_r2)
-    };
-    // R_{B -> I} = R_{I -> B}^T
-    return R_i2b.mul_transpose(a_b);
+    return d_inertial * c_d + s * c_s;
 }
 
 Vec3 CelestialSystem::vessel_gravity_at(double t, const Vec3& r_bary, bool use_segment) const {

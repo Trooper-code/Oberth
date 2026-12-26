@@ -83,6 +83,15 @@ double solve_supersonic_exit_mach(double expansion_ratio, double gamma);
 // Evaluate engine performance at throttle u in [min_throttle, 1.0] and ambient pressure pa_pa
 EnginePerformance evaluate_engine(const EngineSpec& spec, double throttle, double pa_pa, double cached_exit_mach = 0.0);
 
+// Zero-transcendental fast path when exit_mach, pe_over_pc, and ve_m_s are precomputed at validation
+EnginePerformance evaluate_engine_cached(
+    const EngineSpec& spec,
+    double throttle,
+    double pa_pa,
+    double cached_exit_mach,
+    double cached_pe_over_pc,
+    double cached_ve_m_s);
+
 // Parametric dry mass models (docs/PHYSICS_SPEC.md § 4.3)
 double compute_tank_surface_area_m2(double radius_m, double length_cyl_m);
 double compute_tank_volume_m3(double radius_m, double length_cyl_m);

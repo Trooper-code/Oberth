@@ -201,7 +201,8 @@ void step_thermal_ablation(
         state.q_rad_w_m2 = 0.0;
         state.q_total_w_m2 = 0.0;
         // Pure radiative cooling in vacuum/leeward
-        const double q_emit = cfg.emissivity * constants::sigma_SB * std::pow(state.wall_temp_k, 4.0);
+        const double tw2 = state.wall_temp_k * state.wall_temp_k;
+        const double q_emit = cfg.emissivity * constants::sigma_SB * (tw2 * tw2);
         state.wall_temp_k = std::max(200.0, state.wall_temp_k - (q_emit / cfg.thermal_capacitance_j_m2_k) * dt);
         return;
     }
@@ -222,7 +223,8 @@ void step_thermal_ablation(
     state.q_total_w_m2 = state.q_conv_w_m2 + state.q_rad_w_m2;
 
     // 3. Thermal balance & ablation
-    const double q_rad_out = cfg.emissivity * constants::sigma_SB * std::pow(state.wall_temp_k, 4.0);
+    const double tw2 = state.wall_temp_k * state.wall_temp_k;
+    const double q_rad_out = cfg.emissivity * constants::sigma_SB * (tw2 * tw2);
     const double q_net = state.q_total_w_m2 - q_rad_out;
 
     if (state.ablator_mass_kg > 0.0) {
@@ -233,7 +235,8 @@ void step_thermal_ablation(
             }
         }
         if (state.wall_temp_k >= cfg.t_ablation_k) {
-            const double q_emit_abl = cfg.emissivity * constants::sigma_SB * std::pow(cfg.t_ablation_k, 4.0);
+            const double ta2 = cfg.t_ablation_k * cfg.t_ablation_k;
+            const double q_emit_abl = cfg.emissivity * constants::sigma_SB * (ta2 * ta2);
             const double q_excess = std::max(0.0, state.q_total_w_m2 - q_emit_abl);
             const double mdot_abl = cfg.shield_area_m2 * q_excess / cfg.q_star_j_kg;
             const double dm = mdot_abl * dt;
@@ -251,7 +254,8 @@ void step_thermal_ablation(
     } else {
         // No ablator remaining: heat goes directly into wall & structural substrate
         state.wall_temp_k = std::max(200.0, state.wall_temp_k + (q_net / cfg.thermal_capacitance_j_m2_k) * dt);
-        const double q_sub_emit = cfg.emissivity * constants::sigma_SB * std::pow(state.substrate_temp_k, 4.0);
+        const double ts2 = state.substrate_temp_k * state.substrate_temp_k;
+        const double q_sub_emit = cfg.emissivity * constants::sigma_SB * (ts2 * ts2);
         const double q_sub_net = state.q_total_w_m2 - q_sub_emit;
         state.substrate_temp_k = std::max(200.0, state.substrate_temp_k + (q_sub_net / cfg.substrate_capacitance_j_m2_k) * dt);
     }

@@ -49,20 +49,22 @@ public:
         return static_cast<double>(next_u64() >> 11) * (1.0 / 9007199254740992.0);
     }
 
-    // Standard normal N(0, 1) via deterministic Box-Muller
+    // Standard normal N(0, 1) via deterministic Marsaglia polar method (zero sin/cos)
     double next_normal() {
         if (has_spare_) {
             has_spare_ = false;
             return spare_;
         }
-        double u1 = next_uniform();
-        if (u1 < 1e-300) u1 = 1e-300;
-        double u2 = next_uniform();
-        double mag = std::sqrt(-2.0 * std::log(u1));
-        double angle = constants::TWO_PI * u2;
-        spare_ = mag * std::sin(angle);
+        double u, v, s;
+        do {
+            u = 2.0 * next_uniform() - 1.0;
+            v = 2.0 * next_uniform() - 1.0;
+            s = u * u + v * v;
+        } while (s >= 1.0 || s <= 1e-300);
+        const double mul = std::sqrt(-2.0 * std::log(s) / s);
+        spare_ = v * mul;
         has_spare_ = true;
-        return mag * std::cos(angle);
+        return u * mul;
     }
 
     const std::array<uint64_t, 4>& state() const { return s_; }
