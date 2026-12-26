@@ -71,6 +71,7 @@ set(SIMCORE_SOURCES
     src/atmosphere.cpp
     src/celestial.cpp
     src/propulsion.cpp
+    src/schematic.cpp
     src/simcore_c_api.cpp
 )
 
@@ -104,6 +105,7 @@ add_executable(simcore_tests
     tests/test_celestial.cpp
     tests/test_propulsion.cpp
     tests/test_atmosphere.cpp
+    tests/test_schematic.cpp
 )
 target_include_directories(simcore_tests PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
