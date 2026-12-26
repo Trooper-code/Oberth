@@ -70,6 +70,7 @@ set(SIMCORE_CXX_FLAGS
 set(SIMCORE_SOURCES
     src/atmosphere.cpp
     src/celestial.cpp
+    src/lua_sandbox.cpp
     src/propulsion.cpp
     src/schematic.cpp
     src/simcore_c_api.cpp
@@ -106,6 +107,7 @@ add_executable(simcore_tests
     tests/test_propulsion.cpp
     tests/test_atmosphere.cpp
     tests/test_schematic.cpp
+    tests/test_lua_sandbox.cpp
 )
 target_include_directories(simcore_tests PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
