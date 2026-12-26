@@ -1,4 +1,4 @@
-# `<PROJECT_NAME>`
+# Oberth
 
 **An open-source, AI-first, real-physics spaceflight simulator and autonomous aerospace engineering benchmark—also playable by humans with AI Mission Control.**
 
@@ -10,7 +10,7 @@
 
 ## Core Thesis
 
-Existing spaceflight benchmarks suffer from wiki memorization, patched-conic shortcuts, pre-baked Lego parts, and unrealistic token-by-token thruster control loops. `<PROJECT_NAME>` fixes all four with a single deterministic, real-scale N-body physics engine shared across two modes:
+Existing spaceflight benchmarks suffer from wiki memorization, patched-conic shortcuts, pre-baked Lego parts, and unrealistic token-by-token thruster control loops. Oberth fixes all four with a single deterministic, real-scale N-body physics engine shared across two modes:
 
 1. **Zero-HITL Autonomous AI Benchmark Mode (Anti-Contamination):**
    - Drop any cloud frontier or local quantized LLM (via **MCP** or **OpenAI-compatible tool endpoints**) into **Full-Scale Sol** or a **procedurally generated exotic star system** (binary stars, binary planets with empty-space barycenters, high-G super-Earths, tidally locked resonant worlds).
@@ -30,7 +30,7 @@ Milestone 1 targets a **100% decoupled headless physics core + 2D Web/Tauri tele
 | :--- | :--- | :--- |
 | **Physics Core (`libsimcore.so`)** | **C++20/23** (`f64`, CMake/Ninja, C11 ABI) | Deterministic 4th-order Yoshida N-body + $J_2$, anchor-relative split coordinates, RK4 powered/aero/thermal flight, parametric propulsion; zero GPU dependencies; `10,000×+` real-time headless throughput. |
 | **Onboard Flight Computer** | Embedded **LuaJIT 2.1** Sandbox (`50–100 Hz`) | Deterministic onboard GNC scripts written and uplinked by agents/humans; strict per-tick instruction cap, `2 MiB` RAM cap, stripped standard library. |
-| **Orchestrator & API** | **C# (.NET 9 / .NET 8 LTS)** | Campaign budgets & clocks, Tier 0–3 gates, Fog-of-War sanitizer, isolated Digital-Twin worker dispatch, light-speed comms delay queue, MCP Server, OpenAI tool adapter, WebSocket hub. |
+| **Orchestrator & API** | **C# (.NET 10 LTS)** | Campaign budgets & clocks, Tier 0–3 gates, Fog-of-War sanitizer, isolated Digital-Twin worker dispatch, light-speed comms delay queue, MCP Server, OpenAI tool adapter, WebSocket hub. |
 | **Dashboard / UI (M1)** | **Vite + TypeScript** (wrappable in **Tauri 2**) | 2D orbital plotter (Ground Truth vs. Agent `WorldModel` overlay), live telemetry charts, Craft Schematic DAG viewer/editor, Mission Control flight room console. |
 
 ---

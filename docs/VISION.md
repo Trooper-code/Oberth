@@ -1,9 +1,9 @@
-# Vision & Problem Statement — `<PROJECT_NAME>`
+# Vision & Problem Statement — Oberth
 
 > **Status:** Foundational Specification v1.0  
 > **License:** MIT  
 > **Target Platform:** Linux-first (x86_64 / ARM64), portable C++20/23 + .NET + TypeScript stack  
-> **Naming Note:** `<PROJECT_NAME>` is used as a placeholder throughout the documentation suite until a final working name is selected from Section 5 below.
+> **Project Name:** **Oberth** (selected from Section 5; confirmed clear of conflicting spaceflight simulators/games).
 
 ---
 
@@ -21,18 +21,18 @@ Evaluating autonomous AI agents on real engineering and scientific discovery req
    - Coupling simulation ticks to a 60 FPS 3D game engine makes Monte Carlo optimization and large-scale LLM evaluation prohibitively slow.
    - Worse, many LLM-in-the-loop harnesses let a language model emit raw throttle/steering commands every 0.5 seconds over zero-latency links—bypassing both the physics of light-speed communications delay and the real engineering discipline of writing deterministic onboard Guidance, Navigation, and Control (GNC) flight software.
 
-`<PROJECT_NAME>` is designed from the ground up to solve all four flaws simultaneously, while remaining genuinely fun, legible, and rewarding for human players.
+Oberth is designed from the ground up to solve all four flaws simultaneously, while remaining genuinely fun, legible, and rewarding for human players.
 
 ---
 
 ## 2. Core Thesis
 
-`<PROJECT_NAME>` is an **AI-first, real-physics spaceflight simulator and autonomous aerospace engineering benchmark** that unifies two traditionally separate worlds under one deterministic physics engine and one declarative vehicle format:
+Oberth is an **AI-first, real-physics spaceflight simulator and autonomous aerospace engineering benchmark** that unifies two traditionally separate worlds under one deterministic physics engine and one declarative vehicle format:
 
 1. **An Anti-Contamination Scientific & Engineering Benchmark** where frontier cloud models or local quantized LLMs must discover the physics of unknown star systems from noisy telemetry, build their own mathematical world models, design parametric rockets from scratch, and write deterministic onboard LuaJIT flight software to execute missions under real budgets, clocks, and light-speed delays.
 2. **A Human-Playable Spaceflight Sandbox with AI Mission Control** where a human engineer designs vehicles and flies missions alongside specialized AI flight-room officers (**FIDO**, **EECOM**, **GUIDO**, **CAPCOM**) connected over the exact same Model Context Protocol (MCP) interface.
 
-Everything in `<PROJECT_NAME>` obeys one invariant: **the physics engine is never simplified to accommodate an agent or a player, and no agent is ever granted access to ground-truth world parameters it has not physically measured.**
+Everything in Oberth obeys one invariant: **the physics engine is never simplified to accommodate an agent or a player, and no agent is ever granted access to ground-truth world parameters it has not physically measured.**
 
 ---
 
@@ -61,7 +61,7 @@ In Track B (and optionally in "Blind Sol" challenge runs), the agent begins at *
 
 ### 3.3 Ground Truth vs. Digital Twin Isolation
 
-A defining architectural principle of `<PROJECT_NAME>` is **epistemic separation**:
+A defining architectural principle of Oberth is **epistemic separation**:
 - **Ground Truth Engine:** Holds the true planetary parameters, true atmospheric layers, and true N-body state. Executes actual `launch_vehicle` and `static_fire_test` calls, returning only **noisy, delayed, plasma-blackout-filtered sensor telemetry**.
 - **Digital Twin Engine (Tier 2+):** When an agent runs dry-run trajectory simulations (`run_digital_twin_sim`), Lambert solvers (`propagator_query`), or parameter sweeps (`parametric_trade_sweep`), the orchestrator instantiates an isolated copy of the C++ physics core populated **exclusively from the agent's own estimated `WorldModel`**.
 - **Consequence:** If the agent mis-estimated atmospheric molar mass by 15% or forgot to measure $J_2$ precession, its Digital Twin will predict a clean orbital insertion while the real vehicle burns up or reenters prematurely. Good science directly pays off in engineering reliability.
@@ -86,7 +86,7 @@ Capabilities are not handed out on turn 1, nor gated behind arbitrary game point
 
 ## 4. Mode 2: Human Pilot + AI Mission Control Mode
 
-`<PROJECT_NAME>` is not a dry CLI harness—it is a playable, deeply engaging spaceflight simulator where humans and AI agents share the exact same universe, physics engine, and craft schematic format.
+Oberth is not a dry CLI harness—it is a playable, deeply engaging spaceflight simulator where humans and AI agents share the exact same universe, physics engine, and craft schematic format.
 
 ### 4.1 Human Workflow
 - **Design:** Author or visually edit parametric vehicle schematics (tank geometry, propellant chemistry, engine chamber pressure & expansion ratio, staging DAG, heat-shield thickness) in the Vite/Tauri dashboard.
@@ -109,7 +109,7 @@ Humans can optionally staff a virtual Mission Control room with up to four speci
 
 ## 5. Candidate Working Names
 
-Below are five concise, aerospace-authentic, memorable, non-trademarked working names pitched for `<PROJECT_NAME>`:
+Below are five concise, aerospace-authentic, memorable, non-trademarked working names pitched for Oberth:
 
 1. **`VisViva`** — Named after the vis-viva orbital energy equation ($v^2 = \mu(2/r - 1/a)$); immediately signals first-principles orbital math and real-physics rigor.
 2. **`Barycenter`** — Spotlights the simulator's signature anti-memorization hook: true N-body physics and binary worlds orbiting empty-space centers of mass.
@@ -121,7 +121,7 @@ Below are five concise, aerospace-authentic, memorable, non-trademarked working 
 
 ## 6. Design Non-Goals (Explicit Boundaries)
 
-To keep scope focused and engineering quality high, `<PROJECT_NAME>` explicitly avoids:
+To keep scope focused and engineering quality high, Oberth explicitly avoids:
 - **No proprietary or copyrighted assets** (100% open source under MIT License; procedural/parametric geometry and clean data formats).
 - **No rendering-coupled physics** (the C++ physics core compiles and passes all tests with zero GPU, OpenGL, Vulkan, or windowing dependencies).
 - **No magic game-balance tweaks** (no "reaction wheels with infinite torque," no "atmospheres that end abruptly at 70 km on a tiny 600 km planet," and no hidden auto-aim).

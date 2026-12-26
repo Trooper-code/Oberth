@@ -1,4 +1,4 @@
-# MCP Tool Specification, Progression & Benchmark Rubric — `<PROJECT_NAME>`
+# MCP Tool Specification, Progression & Benchmark Rubric — Oberth
 
 > **Status:** Foundational Specification v1.0  
 > **Protocol:** Model Context Protocol (MCP, JSON-RPC 2.0 over `stdio` or Streamable HTTP/SSE) + OpenAI-compatible Tool/Function-Calling Bridge  

@@ -1,4 +1,4 @@
-# Physics & Simulation Specification — `<PROJECT_NAME>`
+# Physics & Simulation Specification — Oberth
 
 > **Status:** Foundational Specification v1.0  
 > **Numeric Precision:** IEEE-754 `f64` (`double`) everywhere; strict deterministic mode (`-fno-fast-math`, deterministic PRNG seeds)  

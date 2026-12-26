@@ -1,10 +1,10 @@
-# Engineering Roadmap & Milestones — `<PROJECT_NAME>`
+# Engineering Roadmap & Milestones — Oberth
 
 > **Status:** Foundational Specification v1.0  
 > **Delivery Model:** Feature branch + Pull Request per milestone; strict Linux CI verification before merge  
 > **License:** MIT
 
-This roadmap sequences `<PROJECT_NAME>` into five shippable milestones. Every milestone produces a runnable, testable artifact and must pass all quantitative **Definition of Done (DoD)** acceptance gates before moving to the next phase.
+This roadmap sequences Oberth into five shippable milestones. Every milestone produces a runnable, testable artifact and must pass all quantitative **Definition of Done (DoD)** acceptance gates before moving to the next phase.
 
 ---
 
@@ -108,7 +108,7 @@ This roadmap sequences `<PROJECT_NAME>` into five shippable milestones. Every mi
 
 ## Milestone 4: Human Pilot + AI Mission Control Flight Room & Visual Schematic CAD Editor
 
-**Goal:** Turn `<PROJECT_NAME>` into a rich, playable human engineering simulator featuring a multi-agent AI Mission Control room (**FIDO**, **EECOM**, **GUIDO**, **CAPCOM**) and an interactive node-based Craft Schematic CAD editor.
+**Goal:** Turn Oberth into a rich, playable human engineering simulator featuring a multi-agent AI Mission Control room (**FIDO**, **EECOM**, **GUIDO**, **CAPCOM**) and an interactive node-based Craft Schematic CAD editor.
 
 ### Scope & Deliverables
 1. **AI Mission Control Multi-Agent Orchestration:**

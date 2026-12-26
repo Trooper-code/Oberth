@@ -1,4 +1,4 @@
-# System Architecture & Craft Schematic DSL — `<PROJECT_NAME>`
+# System Architecture & Craft Schematic DSL — Oberth
 
 > **Status:** Foundational Specification v1.0  
 > **Target OS:** Linux-first (x86_64 / ARM64), portable C ABI and WebSocket/HTTP boundaries  
@@ -14,7 +14,7 @@ This document defines the multi-language architecture, FFI/IPC boundaries, execu
 | :--- | :--- | :--- | :--- |
 | **Physics Core** | **C++20/23** (`f64`, CMake + Ninja), exported via flat **C ABI** (`libsimcore.so`) | Deterministic N-body + $J_2$ gravity, parametric propulsion, aerodynamics, thermal ablation, rigid-body 6-DOF, sensor truth generation | Zero GC pauses, SIMD/cache-friendly SoA memory layout, easy 10,000×–100,000× real-time headless throughput, zero rendering dependencies, trivial FFI from C# or Python. |
 | **Onboard Flight Computer** | Embedded **LuaJIT 2.1** VM (per vessel, C API inside `libsimcore`) | Deterministic 50–100 Hz onboard GNC loop written by agents or human players | Native JIT performance (microseconds per tick), tiny footprint (< 2 MiB/vessel), trivial to sandbox (`lua_sethook` instruction caps + custom allocator), clean readable syntax for LLMs without forcing C++ compilation per flight. |
-| **Orchestrator & API** | **C# (.NET 9 / .NET 8 LTS)** via `[LibraryImport]` P/Invoke | Campaign state, Fog-of-War filtering, Ground-Truth vs. Digital-Twin isolation, budget/clock enforcement, comms delay queues, MCP Server, OpenAI-compatible tool endpoint, WebSocket hub | Strong static typing for JSON schemas and campaign invariants, high-throughput async I/O (`System.Threading.Channels`, ASP.NET Core / Kestrel), clean P/Invoke to C ABI, familiar ecosystem for rapid iteration and contributor onboarding. |
+| **Orchestrator & API** | **C# (.NET 10 LTS)** via `[LibraryImport]` P/Invoke | Campaign state, Fog-of-War filtering, Ground-Truth vs. Digital-Twin isolation, budget/clock enforcement, comms delay queues, MCP Server, OpenAI-compatible tool endpoint, WebSocket hub | Strong static typing for JSON schemas and campaign invariants, high-throughput async I/O (`System.Threading.Channels`, ASP.NET Core / Kestrel), clean P/Invoke to C ABI, familiar ecosystem for rapid iteration and contributor onboarding. |
 | **Dashboard / UI (M1)** | **Vite + TypeScript** (wrappable in **Tauri 2** for desktop) | 2D orbital plotter, live telemetry charts, schematic DAG viewer/editor, Mission Control flight room console | Decoupled from simulation physics; runs natively in any Linux browser or packaged Tauri desktop window; zero impact on headless benchmark throughput. |
 
 ---
