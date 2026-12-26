@@ -21,3 +21,4 @@ One line per topic pointing to the specification or research doc section where i
 | Mission Control roles (`FIDO`/`EECOM`/`GUIDO`/`CAPCOM`) | [MCP_API.md § Mission Control Roles](../MCP_API.md#7-mission-control-roles-human-mode) | unverified |
 | Benchmark scoring rubric | [MCP_API.md § Benchmark Scoring Rubric](../MCP_API.md#8-benchmark-scoring-rubric) | unverified |
 | Milestone roadmap & DoD gates | [ROADMAP.md § Milestone 1](../ROADMAP.md#milestone-1-headless-physics-core-luajit-gnc-tier-01-mcp--2d-telemetry-dashboard) | unverified |
+| M1a physics core, LuaJIT sandbox, ascent & throughput verification | [physics-core-verification.md § Build & Zero-GPU Isolation](physics-core-verification.md#build--zero-gpu-isolation) | confirmed |
