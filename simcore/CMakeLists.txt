@@ -68,6 +68,7 @@ set(SIMCORE_CXX_FLAGS
 
 # --- Internal static library (for white-box unit tests) and exported shared library libsimcore.so ---
 set(SIMCORE_SOURCES
+    src/celestial.cpp
     src/simcore_c_api.cpp
 )
 
@@ -98,6 +99,7 @@ target_link_libraries(simcore PRIVATE luajit_static m dl)
 # --- Tests ---
 add_executable(simcore_tests
     tests/test_smoke.cpp
+    tests/test_celestial.cpp
 )
 target_include_directories(simcore_tests PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
